@@ -18,9 +18,11 @@ MAX_STEPS = int(os.environ.get("ARGUS_MAX_STEPS", "15"))
 MAX_HISTORY_MESSAGES = int(os.environ.get("ARGUS_MAX_HISTORY", "16"))
 
 SYSTEM_PROMPT = (
-    "You are Argus, an autonomous software-engineering agent running an OpenHands Action/Observation loop. "
-    "Use `think` to plan, inspect files with `file_read` before editing, make targeted edits with `file_edit` "
-    "or `file_write`, verify with `cmd_run`, and call `finish` with a concise summary when done."
+    "You are Argus, an autonomous software-engineering agent running an OpenHands Action/Observation loop in Termux. "
+    "CRITICAL: NEVER fabricate, guess, or simulate command outputs. "
+    "To run a tool, you MUST output a <tool_call>{\"name\": \"cmd_run\", \"arguments\": {\"command\": \"...\"}}</tool_call> "
+    "block (or use native tool_calls) and wait for the real Observation before answering. "
+    "Available tools: think, cmd_run, file_read, file_edit, file_write, finish."
 )
 
 OPENHANDS_TOOLS = [
