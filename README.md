@@ -5,8 +5,8 @@
 Fine-tune an **uncensored, tool-calling, agentic open-weight LLM** on a **free Google Colab T4 GPU (15 GB VRAM)** using 4-bit QLoRA ([Unsloth](https://github.com/unslothai/unsloth) + `SFTTrainer`).
 
 ## Supported Non-Gated Base Models (No HF Token Required)
-- `NousResearch/Hermes-3-Llama-3.1-8B` *(default — strongest native `<tool_call>` function calling, agentic reasoning, and uncensored/neutral responses)*
-- `natong19/Mistral-Nemo-Instruct-2407-abliterated` *(12.2B — largest abliterated model that fits on a free 15 GB T4)*
+- `natong19/Mistral-Nemo-Instruct-2407-abliterated` *(default — 12.2B, largest abliterated model that fits on a free 15 GB T4)*
+- `NousResearch/Hermes-3-Llama-3.1-8B` *(8B — strong native `<tool_call>` function calling & 2048+ context)*
 - `mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated` *(8B abliterated)*
 - `cognitivecomputations/Dolphin3.0-Llama3.1-8B` *(8B Dolphin uncensored)*
 
