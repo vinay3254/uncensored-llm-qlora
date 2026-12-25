@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 API_URL = os.environ.get("ARGUS_API_URL", "http://127.0.0.1:8080/v1/chat/completions")
+API_KEY = os.environ.get("ARGUS_API_KEY", "")
 MODEL_ID = os.environ.get("ARGUS_MODEL", "local-model")
 MAX_STEPS = int(os.environ.get("ARGUS_MAX_STEPS", "15"))
 MAX_HISTORY_MESSAGES = int(os.environ.get("ARGUS_MAX_HISTORY", "16"))
@@ -141,10 +142,13 @@ def call_llm(messages: list[dict]) -> dict:
         "temperature": 0.2,
         "max_tokens": 1024,
     }
+    headers = {"Content-Type": "application/json"}
+    if API_KEY:
+        headers["Authorization"] = f"Bearer {API_KEY}"
     req = urllib.request.Request(
         API_URL,
         data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
+        headers=headers,
         method="POST",
     )
     try:
