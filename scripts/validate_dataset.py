@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate ChatML JSONL datasets before QLoRA fine-tuning."""
+"""Validate ChatML / tool-calling JSONL datasets before QLoRA fine-tuning."""
 
 import json
 import sys
@@ -7,12 +7,12 @@ from pathlib import Path
 
 
 def validate_jsonl(path: Path) -> int:
-    """Validate each line has a non-empty `messages` list of role/content dicts."""
+    """Validate each line has a non-empty `messages` list of valid turns."""
     if not path.exists():
         print(f"Error: file not found: {path}", file=sys.stderr)
         return 1
 
-    valid_roles = {"system", "user", "assistant"}
+    valid_roles = {"system", "user", "assistant", "tool"}
     total = 0
     errors = 0
 
@@ -38,7 +38,9 @@ def validate_jsonl(path: Path) -> int:
             for idx, msg in enumerate(messages):
                 role = msg.get("role")
                 content = msg.get("content")
-                if role not in valid_roles or not isinstance(content, str) or not content.strip():
+                has_tool_calls = role == "assistant" and isinstance(msg.get("tool_calls"), list) and len(msg["tool_calls"]) > 0
+                valid_content = isinstance(content, str) and (bool(content.strip()) or has_tool_calls)
+                if role not in valid_roles or not valid_content:
                     print(f"Line {lineno} msg {idx}: invalid role/content", file=sys.stderr)
                     errors += 1
                     break
